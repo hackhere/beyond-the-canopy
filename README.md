@@ -802,18 +802,6 @@ The frontend uses React, TypeScript, Vite, Tailwind CSS and Apache ECharts. Pyth
 
 </details>
 
-### Troubleshooting
-
-| Symptom | What to check first |
-| --- | --- |
-| The website opens with no local observations | Check that the event CSVs exist under `outputs/`. Run the analysis before starting the API. |
-| The trainer cannot find `members.json` | Run the archive index step. A folder of FLACs alone lacks the size checks used by the loader. |
-| The downloader pauses even with some free space | Check the 25 GB reserve and the size of the next transfer. Resume the same job after making room. |
-| A pinned run reports missing files | Compare the accepted filenames in its input CSV with the local media. Avoid changing the split to make the error disappear. |
-| The browser cannot load a model | Check that the static export contains the manifest, all five ONNX files and the WebAssembly asset. A frontend build alone is incomplete. |
-| A clip sounds different from its predicted species | Check the time window, overlapping callers, the model's species list and the nearest examples. Record the disagreement in the local review queue. |
-| The population page has no results | Supply the six source tables locally and run `python -m canopy.ghost.run` before exporting the site. |
-
 ## What would make this more useful in the field?
 
 The next useful test is to hold out **entire recording sites**, then ask a reviewer to inspect a mix of high-priority cases and randomly sampled ordinary clips. That would tell us both how many useful observations rise to the top and how many the system quietly misses. More examples of rare calls, empty frames and groups of animals would also address failures we can already see in the reports.
