@@ -1,0 +1,29 @@
+{
+  "source": "caltech",
+  "seed": 2026,
+  "initialization": "random",
+  "self_supervision": "masked input reconstruction",
+  "train": 12,
+  "validation": 3,
+  "classes": [
+    "bobcat",
+    "coyote",
+    "empty",
+    "raccoon"
+  ],
+  "train_positives": [
+    4.0,
+    2.0,
+    4.0,
+    2.0
+  ],
+  "validation_positives": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "grouping": "camera",
+  "warning": "Development split only. Small samples and shared sites can bias results. No independent test.",
+  "val_accuracy": 0.6666666666666666
+}

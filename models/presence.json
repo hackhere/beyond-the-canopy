@@ -1,0 +1,23 @@
+{
+  "source": "presence",
+  "seed": 2026,
+  "initialization": "random",
+  "self_supervision": "masked input reconstruction",
+  "train": 15,
+  "validation": 4,
+  "classes": [
+    "animal",
+    "empty"
+  ],
+  "train_positives": [
+    13.0,
+    2.0
+  ],
+  "validation_positives": [
+    1.0,
+    3.0
+  ],
+  "grouping": "camera",
+  "warning": "Development split only. Small samples and shared sites can bias results. No independent test.",
+  "val_accuracy": 0.75
+}

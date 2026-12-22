@@ -1,0 +1,35 @@
+{
+  "source": "inaturalist",
+  "seed": 2026,
+  "initialization": "random",
+  "self_supervision": "masked input reconstruction",
+  "train": 21,
+  "validation": 7,
+  "classes": [
+    "barfly1",
+    "grewar3",
+    "gyhcaf1",
+    "kerlau2",
+    "mawthr1",
+    "rewbul"
+  ],
+  "train_positives": [
+    3.0,
+    4.0,
+    4.0,
+    4.0,
+    2.0,
+    4.0
+  ],
+  "validation_positives": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    1.0
+  ],
+  "grouping": "observer",
+  "warning": "Development split only. Small samples and shared sites can bias results. No independent test.",
+  "val_accuracy": 0.2857142857142857
+}

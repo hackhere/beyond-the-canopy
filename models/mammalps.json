@@ -1,0 +1,43 @@
+{
+  "model": "mammalps audio + video",
+  "initialization": "random (no pretrained weights)",
+  "seed": 2026,
+  "seconds": 74,
+  "classes": [
+    "fox",
+    "hare",
+    "red_deer",
+    "roe_deer",
+    "wolf"
+  ],
+  "counts": {
+    "train/red_deer": 35,
+    "train/roe_deer": 35,
+    "train/hare": 4,
+    "train/wolf": 3,
+    "train/fox": 6,
+    "val/red_deer": 10,
+    "val/roe_deer": 5,
+    "test/red_deer": 10,
+    "test/hare": 1,
+    "test/roe_deer": 10,
+    "test/wolf": 2,
+    "test/fox": 5
+  },
+  "test": {
+    "test_clips": 28,
+    "chance_majority": 0.35714285714285715,
+    "audio_only": 0.6071428571428571,
+    "video_only": 0.39285714285714285,
+    "fused": 0.5357142857142857,
+    "fused_audio_missing": 0.39285714285714285,
+    "fused_video_missing": 0.6071428571428571,
+    "conflicts": 2,
+    "weights": {
+      "audio": 0.6,
+      "video": 0.8
+    },
+    "fused_ambiguous": 12
+  },
+  "warning": "Official MammAlps splits; tiny subset (126 pairs). Swiss mammals, kept separate from the Indian demo."
+}

@@ -1,0 +1,34 @@
+{
+  "source": "audio",
+  "seed": 2026,
+  "initialization": "random",
+  "self_supervision": "masked input reconstruction",
+  "train": 1029,
+  "validation": 258,
+  "classes": [
+    "gyhcaf1",
+    "mawthr1",
+    "grewar3",
+    "rewbul",
+    "environment"
+  ],
+  "train_positives": [
+    403.0,
+    215.0,
+    302.0,
+    320.0,
+    140.0
+  ],
+  "validation_positives": [
+    170.0,
+    98.0,
+    25.0,
+    14.0,
+    39.0
+  ],
+  "grouping": "recording or ESC source",
+  "warning": "Development split only. Small samples and shared sites can bias results. No independent test.",
+  "val_micro_f1": 0.6978508217446271,
+  "field_recordings": 6,
+  "environment_clips": 179
+}

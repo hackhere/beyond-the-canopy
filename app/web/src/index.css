@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Fraunces Variable', Georgia, serif;
+    --font-sans: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --color-known: var(--known);
+    --color-unfamiliar: var(--unfamiliar);
+    --color-ambiguous: var(--ambiguous);
+    --color-noise: var(--noise);
+    --color-surface-2: var(--surface-2);
+    --color-lichen: var(--lichen);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    color-scheme: light;
+    /* Daylight: paper surfaces, ink text. Decision hues are shared with dark and pass all-pairs on #ffffff too. */
+    --background: #f7f8f6;
+    --foreground: #18211c;
+    --card: #ffffff;
+    --card-foreground: #18211c;
+    --surface-2: #f2f4f1;
+    --popover: #ffffff;
+    --popover-foreground: #18211c;
+    --primary: #1d3a2b;
+    --primary-foreground: #f4f7f3;
+    --secondary: #eef1ed;
+    --secondary-foreground: #18211c;
+    --muted: #edf0ec;
+    --muted-foreground: #5c6861;
+    --accent: #ebefea;
+    --accent-foreground: #18211c;
+    --destructive: #c93b3c;
+    --border: #e3e7e2;
+    --input: #d9dfd8;
+    --ring: #7d9886;
+    --lichen: #2f5d43;
+    --known: #00a888;
+    --unfamiliar: #e76624;
+    --ambiguous: #338ced;
+    --noise: #66736c;
+    --chart-1: #00a888;
+    --chart-2: #e76624;
+    --chart-3: #338ced;
+    --chart-4: #66736c;
+    --chart-5: #9887ef;
+    --radius: 0.7rem;
+    --sidebar: #f7f8f6;
+    --sidebar-foreground: #18211c;
+    --sidebar-primary: #1d3a2b;
+    --sidebar-primary-foreground: #f4f7f3;
+    --sidebar-accent: #ebefea;
+    --sidebar-accent-foreground: #18211c;
+    --sidebar-border: #e3e7e2;
+    --sidebar-ring: #7d9886;
+    /* Layers: background glows, contour lines, card edge highlight and lift. */
+    --glow-1: color-mix(in oklab, #00a888 13%, transparent);
+    --glow-2: color-mix(in oklab, #e0b46a 12%, transparent);
+    --contour: color-mix(in oklab, #2f5d43 13%, transparent);
+    --highlight: rgb(255 255 255 / 0.9);
+    --lift: 0 1px 2px rgb(16 24 20 / 0.04), 0 10px 28px -14px rgb(16 24 20 / 0.12);
+}
+
+.dark {
+    color-scheme: dark;
+    /* Night canopy. --card is the chart surface the decision palette was validated on (#0d1310). */
+    --background: #080c0a;
+    --foreground: #e4ece6;
+    --card: #0d1310;
+    --card-foreground: #e4ece6;
+    --surface-2: #121a16;
+    --popover: #111915;
+    --popover-foreground: #e4ece6;
+    --primary: #d6e6c3;
+    --primary-foreground: #0b120e;
+    --secondary: #17211c;
+    --secondary-foreground: #dfe8e1;
+    --muted: #141c18;
+    --muted-foreground: #8d9c93;
+    --accent: #1a2520;
+    --accent-foreground: #e4ece6;
+    --destructive: #eb6263;
+    --border: #1e2a24;
+    --input: #26342d;
+    --ring: #6f8f7a;
+    --lichen: #d6e6c3;
+    /* Decision palette: three hues validated all-pairs on #0d1310 (CVD >= 12.8, normal >= 19.4); noise recedes as neutral. */
+    --known: #00a888;
+    --unfamiliar: #e76624;
+    --ambiguous: #338ced;
+    --noise: #66736c;
+    --chart-1: #00a888;
+    --chart-2: #e76624;
+    --chart-3: #338ced;
+    --chart-4: #66736c;
+    --chart-5: #9887ef;
+    --radius: 0.7rem;
+    --sidebar: #080c0a;
+    --sidebar-foreground: #dfe8e1;
+    --sidebar-primary: #d6e6c3;
+    --sidebar-primary-foreground: #0b120e;
+    --sidebar-accent: #15201a;
+    --sidebar-accent-foreground: #e4ece6;
+    --sidebar-border: #1a2420;
+    --sidebar-ring: #6f8f7a;
+    --glow-1: color-mix(in oklab, #00a888 11%, transparent);
+    --glow-2: color-mix(in oklab, #d6e6c3 5%, transparent);
+    --contour: color-mix(in oklab, #d6e6c3 7%, transparent);
+    --highlight: rgb(255 255 255 / 0.045);
+    --lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 34px -18px rgb(0 0 0 / 0.7);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply text-foreground;
+    background:
+      radial-gradient(70rem 42rem at 88% -12%, var(--glow-1), transparent 70%),
+      radial-gradient(52rem 34rem at 8% 2%, var(--glow-2), transparent 70%),
+      var(--background);
+    background-attachment: fixed;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+@layer base {
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  .surface { background-color: var(--card); box-shadow: inset 0 1px 0 0 var(--highlight), var(--lift); }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  ::selection { background: color-mix(in oklab, var(--lichen) 30%, transparent); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}

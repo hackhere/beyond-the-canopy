@@ -1,0 +1,388 @@
+{
+  "model": "audio_cnn_v2",
+  "initialization": "random (no pretrained weights)",
+  "device": "cuda",
+  "self_supervision": "SimCLR-style NT-Xent on training-split windows",
+  "seed": 2026,
+  "seconds": 8199,
+  "split": {
+    "mode": "site-day",
+    "salt": 1
+  },
+  "split_from": "audio_cnn",
+  "checks": {
+    "groups_disjoint": true,
+    "holdout_out_of_training": true,
+    "esc_folds": "fold 5 = test, fold 4 = val, folds 1-3 = train (fixed); a clip whose Freesound source also sits in a later-priority split is dropped (test > val > train)",
+    "reference": "audio_cnn",
+    "reference_files": 57,
+    "reference_files_moved": 0,
+    "reference_files_missing": []
+  },
+  "inputs": {
+    "manifest": "models/audio_cnn_v2-inputs.csv",
+    "ok": 485,
+    "rejected": []
+  },
+  "counts": {
+    "windows": 137240,
+    "supervised": 19424,
+    "ssl": 79229,
+    "wgh_recordings": 485,
+    "by_split": {
+      "train": {
+        "wgh": 78494,
+        "esc": 3468
+      },
+      "val": {
+        "wgh": 14112,
+        "esc": 1168
+      },
+      "test": {
+        "wgh": 38844,
+        "esc": 1154
+      }
+    },
+    "train_positives": {
+      "gyhcaf1": 6383,
+      "rewbul": 4065,
+      "mawthr1": 1921,
+      "insbab1": 650,
+      "whcbar1": 605,
+      "kerlau2": 604,
+      "grewar3": 489,
+      "blrwar1": 395,
+      "asfblu1": 264,
+      "crbsun2": 229,
+      "sqtbul1": 191,
+      "maghor2": 164,
+      "grtdro1": 157,
+      "moipig1": 142,
+      "whbsho3": 135,
+      "yebbul3": 129,
+      "crfbar1": 119,
+      "whbtre1": 114,
+      "grnwar1": 107,
+      "sohmyn1": 93,
+      "plaflo1": 90,
+      "putbab1": 78,
+      "indwhe1": 72,
+      "orhthr1": 71,
+      "crseag1": 70,
+      "comtai1": 67,
+      "vehpar1": 58,
+      "vefnut1": 54,
+      "brcful1": 49,
+      "grehor1": 47,
+      "brodro1": 47,
+      "dafbab1": 45,
+      "spepic1": 42,
+      "bwfshr1": 38
+    }
+  },
+  "curves": {
+    "ssl": [
+      3.127363667156854,
+      2.1559233476734314,
+      1.9462611800441834,
+      1.8482300491826023,
+      1.7976810410257689,
+      1.75523901890861,
+      1.7192339814344786,
+      1.6949066164420379,
+      1.6632049328290974,
+      1.6410083741864403,
+      1.6146289691786389,
+      1.5994970238073962,
+      1.5802165535617145,
+      1.5738759605102661,
+      1.5704488430731902
+    ],
+    "supervised": [
+      0.7391771411425189,
+      0.3775685122726779,
+      0.2490724215382024,
+      0.20836913791534148,
+      0.18375599487243513,
+      0.16151903417745703,
+      0.15251061663423715,
+      0.1509723586863593,
+      0.14094300773975096,
+      0.13172998044051623,
+      0.12799129120417332,
+      0.12062866608367155,
+      0.12157343112324413,
+      0.11160232406109571,
+      0.10833288278234632,
+      0.10684386733919382,
+      0.10113852672082813,
+      0.10051188176791918,
+      0.09687239519859615,
+      0.09554040949105432,
+      0.09141873443303139,
+      0.08900321941626699,
+      0.08457621694297383,
+      0.08438872496940587,
+      0.08236481374325721,
+      0.08295717609948233,
+      0.08001732294398703,
+      0.07997815695738322,
+      0.0801678020997267,
+      0.08045193224557136
+    ]
+  },
+  "thresholds": {
+    "class": [
+      0.25,
+      0.75,
+      0.1,
+      0.05,
+      0.5,
+      0.85,
+      0.9,
+      0.5,
+      0.05,
+      0.05,
+      0.5,
+      0.15,
+      0.5,
+      0.05,
+      0.5,
+      0.05,
+      0.5,
+      0.5,
+      0.1,
+      0.5,
+      0.05,
+      0.5,
+      0.05,
+      0.65,
+      0.5,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.05,
+      0.5,
+      0.5
+    ],
+    "novelty": 0.2295098453760147,
+    "bio": 0.7999999999999999,
+    "noise": 0.95,
+    "bio_low": 0.7999999999999999
+  },
+  "test": {
+    "known_macro_f1": 0.1204249888264535,
+    "per_class": {
+      "gyhcaf1": {
+        "test_pos": 3359,
+        "f1": 0.8110981459872941,
+        "ap": 0.9208892888337417
+      },
+      "rewbul": {
+        "test_pos": 3882,
+        "f1": 0.7872073101085094,
+        "ap": 0.9043959876971256
+      },
+      "mawthr1": {
+        "test_pos": 1196,
+        "f1": 0.44989654153118536,
+        "ap": 0.29807391728933935
+      },
+      "insbab1": {
+        "test_pos": 97,
+        "f1": 0.021348314606741574,
+        "ap": 0.017141879121791923
+      },
+      "whcbar1": {
+        "test_pos": 66,
+        "f1": 0.0,
+        "ap": 0.00880850919038939
+      },
+      "kerlau2": {
+        "test_pos": 273,
+        "f1": 0.5935251798561151,
+        "ap": 0.6442087751146589
+      },
+      "grewar3": {
+        "test_pos": 797,
+        "f1": 0.0048484848484848485,
+        "ap": 0.10577242134423234
+      },
+      "blrwar1": {
+        "test_pos": 40,
+        "f1": 0.0,
+        "ap": 0.0023298461998014974
+      },
+      "asfblu1": {
+        "test_pos": 64,
+        "f1": 0.0,
+        "ap": 0.005524399685731446
+      },
+      "crbsun2": {
+        "test_pos": 69,
+        "f1": 0.02079002079002079,
+        "ap": 0.010693915020108318
+      },
+      "sqtbul1": {
+        "test_pos": 802,
+        "f1": 0.061505832449628844,
+        "ap": 0.15032994525945906
+      },
+      "maghor2": {
+        "test_pos": 21,
+        "f1": 0.07526881720430108,
+        "ap": 0.025139731109387588
+      },
+      "grtdro1": {
+        "test_pos": 17,
+        "f1": 0.0,
+        "ap": 0.009705413174628613
+      },
+      "moipig1": {
+        "test_pos": 88,
+        "f1": 0.13900414937759337,
+        "ap": 0.08554949148059658
+      },
+      "whbsho3": {
+        "test_pos": 5,
+        "f1": 0.06349206349206349,
+        "ap": 0.3013426579310894
+      },
+      "yebbul3": {
+        "test_pos": 233,
+        "f1": 0.09417596034696406,
+        "ap": 0.03752219145785139
+      },
+      "crfbar1": {
+        "test_pos": 229,
+        "f1": 0.0,
+        "ap": 0.019465095953267886
+      },
+      "whbtre1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "grnwar1": {
+        "test_pos": 6,
+        "f1": 0.0,
+        "ap": 0.004680836830145955
+      },
+      "sohmyn1": {
+        "test_pos": 78,
+        "f1": 0.0,
+        "ap": 0.02511694514347366
+      },
+      "plaflo1": {
+        "test_pos": 22,
+        "f1": 0.0,
+        "ap": 0.016953447798247662
+      },
+      "putbab1": {
+        "test_pos": 190,
+        "f1": 0.0,
+        "ap": 0.01779455975697938
+      },
+      "indwhe1": {
+        "test_pos": 22,
+        "f1": 0.0,
+        "ap": 0.0011224082086502803
+      },
+      "orhthr1": {
+        "test_pos": 18,
+        "f1": 0.0,
+        "ap": 0.0022336521116681864
+      },
+      "crseag1": {
+        "test_pos": 56,
+        "f1": 0.0,
+        "ap": 0.0035491571405344654
+      },
+      "comtai1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "vehpar1": {
+        "test_pos": 63,
+        "f1": 0.008888888888888889,
+        "ap": 0.024052789369259822
+      },
+      "vefnut1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "brcful1": {
+        "test_pos": 38,
+        "f1": 0.0,
+        "ap": 0.011164492251990892
+      },
+      "grehor1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "brodro1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "dafbab1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "spepic1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "bwfshr1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      }
+    },
+    "unknown_auroc": 0.6632351836164313,
+    "unknown_recall_at_5pct_fpr": 0.1182108626198083,
+    "unknown_flag_rate": 0.0023961661341853034,
+    "unknown_not_forced_into_known": 0.10063897763578278,
+    "noise_rejection": 0.9258836944127709,
+    "known_wrongly_noise": 0.004586708304869718,
+    "decision_rates_by_truth": {
+      "known species": {
+        "known": 0.9702351907875476,
+        "potentially unfamiliar": 0.0006831267688103836,
+        "noise / false detection": 0.004586708304869718,
+        "ambiguous": 0.024494974138772323,
+        "n": 10247
+      },
+      "held-out species": {
+        "known": 0.8993610223642172,
+        "potentially unfamiliar": 0.0023961661341853034,
+        "noise / false detection": 0.00878594249201278,
+        "ambiguous": 0.08945686900958466,
+        "n": 1252
+      },
+      "ESC noise": {
+        "known": 0.0330672748004561,
+        "potentially unfamiliar": 0.0,
+        "noise / false detection": 0.9258836944127709,
+        "ambiguous": 0.04104903078677309,
+        "n": 877
+      },
+      "ESC animals (unseen source)": {
+        "known": 0.12274368231046931,
+        "potentially unfamiliar": 0.0,
+        "noise / false detection": 0.7509025270758123,
+        "ambiguous": 0.1263537906137184,
+        "n": 277
+      }
+    }
+  },
+  "warning": "Site-day split."
+}

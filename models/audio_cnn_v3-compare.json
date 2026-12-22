@@ -1,0 +1,414 @@
+{
+  "old": "audio_cnn",
+  "new": "audio_cnn_v3",
+  "split": {
+    "mode": "site-day",
+    "salt": 1
+  },
+  "shared_classes": [
+    "gyhcaf1",
+    "rewbul",
+    "kerlau2",
+    "insbab1",
+    "whbsho3"
+  ],
+  "old_classes": [
+    "gyhcaf1",
+    "rewbul",
+    "kerlau2",
+    "insbab1",
+    "whbsho3"
+  ],
+  "new_classes": [
+    "gyhcaf1",
+    "rewbul",
+    "mawthr1",
+    "insbab1",
+    "asfblu1",
+    "crbsun2",
+    "whcbar1",
+    "grtdro1",
+    "sohmyn1",
+    "putbab1",
+    "kerlau2",
+    "blrwar1",
+    "yebbul3",
+    "plaflo1",
+    "grnwar1",
+    "asbfly",
+    "grewar3",
+    "crfbar1",
+    "orhthr1",
+    "indwhe1",
+    "maghor2",
+    "brbfly2",
+    "sqtbul1",
+    "moipig1",
+    "emedov2",
+    "brcful1",
+    "scamin3",
+    "comtai1",
+    "wbbfly1",
+    "vehpar1",
+    "crseag1",
+    "grehor1",
+    "whbsho3",
+    "whbtre1",
+    "junbab2",
+    "revbul",
+    "blnmon1",
+    "grecou1",
+    "whbwat1",
+    "inbrob1",
+    "gybpri1",
+    "insowl1",
+    "grefla1",
+    "compea",
+    "whbwoo2",
+    "ashdro1",
+    "dafbab1",
+    "vefnut1",
+    "spepic1",
+    "plhpar1",
+    "chbeat1",
+    "spodov",
+    "rutfly6",
+    "wynlau1",
+    "junmyn1",
+    "smamin1",
+    "malpar1",
+    "pabflo1",
+    "brfowl1",
+    "brodro1",
+    "hoopoe",
+    "maltro1",
+    "aspfly1"
+  ],
+  "holdout": [
+    "barfly1",
+    "grejun2",
+    "lblwar1"
+  ],
+  "versions": {
+    "old": "audio_cnn@c6f3c956+audio_cnn-openset@a13437fc",
+    "new": "audio_cnn_v3@f99378b1+audio_cnn_v3-openset@23dc40a5"
+  },
+  "sets": {
+    "A: original 27 test recordings": {
+      "old": {
+        "windows": {
+          "unannotated": 3384,
+          "known": 3510,
+          "other annotated": 630,
+          "held-out": 294,
+          "mixed": 228,
+          "noise": 285
+        },
+        "recordings": 27,
+        "known_macro_f1": 0.5407846858673191,
+        "per_class_f1": {
+          "gyhcaf1": 0.8378164556962026,
+          "rewbul": 0.7945205479452054,
+          "kerlau2": 0.517814726840855,
+          "insbab1": 0.012987012987012988,
+          "whbsho3": null
+        },
+        "noise_rejection": 0.8631578947368421,
+        "heldout_flagged_unfamiliar": 0.030612244897959183,
+        "heldout_flagged_unfamiliar_old_definition": 0.0210727969348659,
+        "heldout_not_forced_known": 0.20748299319727892,
+        "mixed_decisions": {
+          "known": 0.9868421052631579,
+          "potentially unfamiliar": 0.008771929824561403,
+          "noise / false detection": 0.0,
+          "ambiguous": 0.0043859649122807015
+        },
+        "known_false_alarm_unfamiliar": 0.003988603988603989,
+        "known_wrongly_noise": 0.005128205128205128,
+        "unknown_auroc": 0.8154175630366106,
+        "decisions_by_group": {
+          "held-out": {
+            "known": 0.7925170068027211,
+            "potentially unfamiliar": 0.030612244897959183,
+            "noise / false detection": 0.006802721088435374,
+            "ambiguous": 0.17006802721088435
+          },
+          "known": {
+            "known": 0.9564102564102565,
+            "potentially unfamiliar": 0.003988603988603989,
+            "noise / false detection": 0.005128205128205128,
+            "ambiguous": 0.03447293447293447
+          },
+          "mixed": {
+            "known": 0.9868421052631579,
+            "potentially unfamiliar": 0.008771929824561403,
+            "noise / false detection": 0.0,
+            "ambiguous": 0.0043859649122807015
+          },
+          "noise": {
+            "known": 0.05263157894736842,
+            "potentially unfamiliar": 0.05964912280701754,
+            "noise / false detection": 0.8631578947368421,
+            "ambiguous": 0.02456140350877193
+          },
+          "other annotated": {
+            "known": 0.873015873015873,
+            "potentially unfamiliar": 0.014285714285714285,
+            "noise / false detection": 0.011111111111111112,
+            "ambiguous": 0.10158730158730159
+          },
+          "unannotated": {
+            "known": 0.7177895981087471,
+            "potentially unfamiliar": 0.022754137115839245,
+            "noise / false detection": 0.031323877068557916,
+            "ambiguous": 0.2281323877068558
+          }
+        }
+      },
+      "new": {
+        "windows": {
+          "unannotated": 3384,
+          "known": 3510,
+          "other annotated": 630,
+          "held-out": 294,
+          "mixed": 228,
+          "noise": 285
+        },
+        "recordings": 27,
+        "known_macro_f1": 0.5311884201207366,
+        "per_class_f1": {
+          "gyhcaf1": 0.8406047516198704,
+          "rewbul": 0.7046436285097192,
+          "kerlau2": 0.5795053003533569,
+          "insbab1": 0.0,
+          "whbsho3": null
+        },
+        "noise_rejection": 0.8491228070175438,
+        "heldout_flagged_unfamiliar": 0.006802721088435374,
+        "heldout_flagged_unfamiliar_old_definition": 0.0038314176245210726,
+        "heldout_not_forced_known": 0.10204081632653061,
+        "mixed_decisions": {
+          "known": 0.9649122807017544,
+          "potentially unfamiliar": 0.0,
+          "noise / false detection": 0.0,
+          "ambiguous": 0.03508771929824561
+        },
+        "known_false_alarm_unfamiliar": 0.0005698005698005698,
+        "known_wrongly_noise": 0.007407407407407408,
+        "unknown_auroc": 0.6956208694303933,
+        "decisions_by_group": {
+          "held-out": {
+            "known": 0.8979591836734694,
+            "potentially unfamiliar": 0.006802721088435374,
+            "noise / false detection": 0.01020408163265306,
+            "ambiguous": 0.08503401360544217
+          },
+          "known": {
+            "known": 0.9729344729344729,
+            "potentially unfamiliar": 0.0005698005698005698,
+            "noise / false detection": 0.007407407407407408,
+            "ambiguous": 0.019088319088319088
+          },
+          "mixed": {
+            "known": 0.9649122807017544,
+            "potentially unfamiliar": 0.0,
+            "noise / false detection": 0.0,
+            "ambiguous": 0.03508771929824561
+          },
+          "noise": {
+            "known": 0.0456140350877193,
+            "potentially unfamiliar": 0.0,
+            "noise / false detection": 0.8491228070175438,
+            "ambiguous": 0.10526315789473684
+          },
+          "other annotated": {
+            "known": 0.8920634920634921,
+            "potentially unfamiliar": 0.0,
+            "noise / false detection": 0.03015873015873016,
+            "ambiguous": 0.07777777777777778
+          },
+          "unannotated": {
+            "known": 0.8764775413711584,
+            "potentially unfamiliar": 0.001182033096926714,
+            "noise / false detection": 0.05851063829787234,
+            "ambiguous": 0.06382978723404255
+          }
+        }
+      },
+      "macro_f1_delta_bootstrap": {
+        "mean": -0.014236760676301655,
+        "ci95": [
+          -0.05621200924325194,
+          0.02225155357164151
+        ],
+        "p_new_worse": 0.74,
+        "resamples": 200
+      }
+    },
+    "B: expanded 236 test recordings": {
+      "old": {
+        "windows": {
+          "unannotated": 46903,
+          "known": 7194,
+          "other annotated": 6668,
+          "held-out": 1401,
+          "mixed": 242,
+          "ESC animal": 277,
+          "noise": 877
+        },
+        "recordings": 236,
+        "known_macro_f1": 0.38901504716885266,
+        "per_class_f1": {
+          "gyhcaf1": 0.6509530641524902,
+          "rewbul": 0.7688384546729568,
+          "kerlau2": 0.43657142857142855,
+          "insbab1": 0.026490066225165563,
+          "whbsho3": 0.06222222222222222
+        },
+        "noise_rejection": 0.9201824401368301,
+        "heldout_flagged_unfamiliar": 0.06709493219129194,
+        "heldout_flagged_unfamiliar_old_definition": 0.05842970176506391,
+        "heldout_not_forced_known": 0.33404710920770875,
+        "mixed_decisions": {
+          "known": 0.987603305785124,
+          "potentially unfamiliar": 0.008264462809917356,
+          "noise / false detection": 0.0,
+          "ambiguous": 0.004132231404958678
+        },
+        "known_false_alarm_unfamiliar": 0.014456491520711705,
+        "known_wrongly_noise": 0.01751459549624687,
+        "unknown_auroc": 0.8366674127876808,
+        "decisions_by_group": {
+          "ESC animal": {
+            "known": 0.04332129963898917,
+            "potentially unfamiliar": 0.05054151624548736,
+            "noise / false detection": 0.8592057761732852,
+            "ambiguous": 0.04693140794223827
+          },
+          "held-out": {
+            "known": 0.6659528907922913,
+            "potentially unfamiliar": 0.06709493219129194,
+            "noise / false detection": 0.08636688079942897,
+            "ambiguous": 0.18058529621698788
+          },
+          "known": {
+            "known": 0.9117319988879622,
+            "potentially unfamiliar": 0.014456491520711705,
+            "noise / false detection": 0.01751459549624687,
+            "ambiguous": 0.05629691409507923
+          },
+          "mixed": {
+            "known": 0.987603305785124,
+            "potentially unfamiliar": 0.008264462809917356,
+            "noise / false detection": 0.0,
+            "ambiguous": 0.004132231404958678
+          },
+          "noise": {
+            "known": 0.019384264538198404,
+            "potentially unfamiliar": 0.043329532497149374,
+            "noise / false detection": 0.9201824401368301,
+            "ambiguous": 0.01710376282782212
+          },
+          "other annotated": {
+            "known": 0.48260347930413916,
+            "potentially unfamiliar": 0.11862627474505098,
+            "noise / false detection": 0.2733953209358128,
+            "ambiguous": 0.125374925014997
+          },
+          "unannotated": {
+            "known": 0.5026330938319511,
+            "potentially unfamiliar": 0.10282924333198303,
+            "noise / false detection": 0.15301793062277466,
+            "ambiguous": 0.24151973221329126
+          }
+        }
+      },
+      "new": {
+        "windows": {
+          "unannotated": 46903,
+          "known": 7194,
+          "other annotated": 6668,
+          "held-out": 1401,
+          "mixed": 242,
+          "ESC animal": 277,
+          "noise": 877
+        },
+        "recordings": 236,
+        "known_macro_f1": 0.45744328065608625,
+        "per_class_f1": {
+          "gyhcaf1": 0.8256013745704467,
+          "rewbul": 0.7718588446841987,
+          "kerlau2": 0.6150627615062761,
+          "insbab1": 0.005128205128205128,
+          "whbsho3": 0.06956521739130435
+        },
+        "noise_rejection": 0.9099201824401368,
+        "heldout_flagged_unfamiliar": 0.0014275517487508922,
+        "heldout_flagged_unfamiliar_old_definition": 0.0012172854534388314,
+        "heldout_not_forced_known": 0.12134189864382583,
+        "mixed_decisions": {
+          "known": 0.9669421487603306,
+          "potentially unfamiliar": 0.0,
+          "noise / false detection": 0.0,
+          "ambiguous": 0.03305785123966942
+        },
+        "known_false_alarm_unfamiliar": 0.0005560189046427579,
+        "known_wrongly_noise": 0.005560189046427579,
+        "unknown_auroc": 0.7344860903000895,
+        "decisions_by_group": {
+          "ESC animal": {
+            "known": 0.13357400722021662,
+            "potentially unfamiliar": 0.0,
+            "noise / false detection": 0.7436823104693141,
+            "ambiguous": 0.12274368231046931
+          },
+          "held-out": {
+            "known": 0.8786581013561742,
+            "potentially unfamiliar": 0.0014275517487508922,
+            "noise / false detection": 0.01284796573875803,
+            "ambiguous": 0.10706638115631692
+          },
+          "known": {
+            "known": 0.9751181540172366,
+            "potentially unfamiliar": 0.0005560189046427579,
+            "noise / false detection": 0.005560189046427579,
+            "ambiguous": 0.018765638031693076
+          },
+          "mixed": {
+            "known": 0.9669421487603306,
+            "potentially unfamiliar": 0.0,
+            "noise / false detection": 0.0,
+            "ambiguous": 0.03305785123966942
+          },
+          "noise": {
+            "known": 0.02508551881413911,
+            "potentially unfamiliar": 0.0,
+            "noise / false detection": 0.9099201824401368,
+            "ambiguous": 0.06499429874572406
+          },
+          "other annotated": {
+            "known": 0.9110677864427115,
+            "potentially unfamiliar": 0.00029994001199760045,
+            "noise / false detection": 0.003149370125974805,
+            "ambiguous": 0.08548290341931614
+          },
+          "unannotated": {
+            "known": 0.8950600174828902,
+            "potentially unfamiliar": 0.0006396179348868942,
+            "noise / false detection": 0.04244931027866022,
+            "ambiguous": 0.06185105430356267
+          }
+        }
+      },
+      "macro_f1_delta_bootstrap": {
+        "mean": 0.0684394654687944,
+        "ci95": [
+          0.031588227020914066,
+          0.11331475029221397
+        ],
+        "p_new_worse": 0.0,
+        "resamples": 200
+      }
+    }
+  }
+}

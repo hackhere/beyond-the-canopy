@@ -1,0 +1,1342 @@
+{
+  "model": "audio_cnn_v3",
+  "initialization": "random (no pretrained weights)",
+  "device": "cuda",
+  "self_supervision": "SimCLR-style NT-Xent on training-split windows",
+  "seed": 2026,
+  "seconds": 4436,
+  "split": {
+    "mode": "site-day",
+    "salt": 1
+  },
+  "split_from": "audio_cnn",
+  "checks": {
+    "groups_disjoint": true,
+    "holdout_out_of_training": true,
+    "esc_folds": "fold 5 = test, fold 4 = val, folds 1-3 = train (fixed); a clip whose Freesound source also sits in a later-priority split is dropped (test > val > train)",
+    "reference": "audio_cnn",
+    "reference_files": 57,
+    "reference_files_moved": 0,
+    "reference_files_missing": []
+  },
+  "inputs": {
+    "manifest": "models/audio_cnn_v3-inputs.csv",
+    "ok": 990,
+    "rejected": [
+      {
+        "file": "WGH_0300_003_20200310_165500.flac",
+        "bytes": "8286959",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0367_007_20200310_165500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0301_003_20200310_170000.flac",
+        "bytes": "9310970",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0368_007_20200310_170000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0302_003_20200310_170500.flac",
+        "bytes": "8248555",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0369_007_20200310_170500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0311_003_20200325_164000.flac",
+        "bytes": "7633407",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0290_002_20200325_164000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0317_003_20201214_074000.flac",
+        "bytes": "7504812",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0419_009_20201214_074000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0320_003_20201214_075500.flac",
+        "bytes": "7485142",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0420_009_20201214_075500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0341_005_20200313_072500.flac",
+        "bytes": "7921140",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0374_007_20200313_072500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0355_006_20200313_073000.flac",
+        "bytes": "7932320",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0342_005_20200313_073000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0385_008_20200310_165500.flac",
+        "bytes": "8286941",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0367_007_20200310_165500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0386_008_20200311_095000.flac",
+        "bytes": "8193424",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1062_044_20200311_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0391_008_20200325_163000.flac",
+        "bytes": "7621973",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0309_003_20200325_163000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0392_008_20200325_163500.flac",
+        "bytes": "7719564",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0310_003_20200325_163500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0406_009_20200312_092500.flac",
+        "bytes": "7918052",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0339_005_20200312_092500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0407_009_20200312_093000.flac",
+        "bytes": "7964198",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0340_005_20200312_093000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0409_009_20200313_164000.flac",
+        "bytes": "8549935",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0376_007_20200313_164000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0410_009_20200313_164500.flac",
+        "bytes": "7884490",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0377_007_20200313_164500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0411_009_20200313_165000.flac",
+        "bytes": "7859036",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0378_007_20200313_165000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0417_009_20201213_180500.flac",
+        "bytes": "7398690",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0764_028_20201213_180500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0418_009_20201213_181000.flac",
+        "bytes": "7485851",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0765_028_20201213_181000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0449_011_20200507_093500.flac",
+        "bytes": "13141450",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0670_023_20200507_093500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0500_015_20200317_084000.flac",
+        "bytes": "7803375",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0530_017_20200317_084000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0521_016_20200314_074000.flac",
+        "bytes": "7782641",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0454_012_20200314_074000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0522_016_20200314_075500.flac",
+        "bytes": "7716446",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0457_012_20200314_075500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0525_016_20200319_172000.flac",
+        "bytes": "7930415",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0699_025_20200319_172000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0545_017_20201211_095000.flac",
+        "bytes": "8013285",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0527_016_20201211_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0546_017_20201211_175000.flac",
+        "bytes": "7464973",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0512_015_20201211_175000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0547_017_20201211_175500.flac",
+        "bytes": "7425539",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0513_015_20201211_175500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0548_017_20201211_180000.flac",
+        "bytes": "7446920",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0514_015_20201211_180000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0551_017_20201214_092500.flac",
+        "bytes": "7586730",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0516_015_20201214_092500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0552_017_20201214_173000.flac",
+        "bytes": "7451281",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0519_015_20201214_173000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0554_017_20201214_174000.flac",
+        "bytes": "7416621",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0520_015_20201214_174000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0558_018_20200314_085500.flac",
+        "bytes": "7786492",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0379_007_20200314_085500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0559_018_20200314_090000.flac",
+        "bytes": "7704398",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0380_007_20200314_090000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0560_018_20200314_090500.flac",
+        "bytes": "7883794",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0381_007_20200314_090500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0577_018_20201214_080000.flac",
+        "bytes": "7414028",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0479_013_20201214_080000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0583_019_20200312_092000.flac",
+        "bytes": "7976922",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0405_009_20200312_092000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0584_019_20200312_092500.flac",
+        "bytes": "7918027",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0339_005_20200312_092500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0587_019_20200312_181500.flac",
+        "bytes": "8352389",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0618_020_20200312_181500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0588_019_20200314_063500.flac",
+        "bytes": "8064010",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0634_021_20200314_063500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0600_019_20201214_174000.flac",
+        "bytes": "7416625",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0520_015_20201214_174000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0601_019_20201214_174500.flac",
+        "bytes": "7417443",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0555_017_20201214_174500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0605_019_20201215_094500.flac",
+        "bytes": "7487877",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0395_008_20201215_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0606_019_20201215_095000.flac",
+        "bytes": "7568978",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0396_008_20201215_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0630_021_20200312_093500.flac",
+        "bytes": "8059655",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0615_020_20200312_093500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0663_023_20200319_093000.flac",
+        "bytes": "7842236",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0681_024_20200319_093000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0664_023_20200319_093500.flac",
+        "bytes": "8198055",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0682_024_20200319_093500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0679_024_20200319_092000.flac",
+        "bytes": "7806975",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0638_022_20200319_092000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0694_025_20200319_092500.flac",
+        "bytes": "7889938",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0680_024_20200319_092500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0695_025_20200319_093000.flac",
+        "bytes": "7842249",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0681_024_20200319_093000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0696_025_20200319_093500.flac",
+        "bytes": "8198085",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0682_024_20200319_093500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0725_026_20201210_163000.flac",
+        "bytes": "7726572",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0494_014_20201210_163000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0753_028_20200313_184000.flac",
+        "bytes": "8117255",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0717_026_20200313_184000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0754_028_20200317_084000.flac",
+        "bytes": "7803443",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0530_017_20200317_084000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0756_028_20200320_083000.flac",
+        "bytes": "7854948",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0666_023_20200320_083000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0774_028_20201217_061000.flac",
+        "bytes": "9495127",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0496_014_20201217_061000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0775_028_20201217_062000.flac",
+        "bytes": "9254031",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0498_014_20201217_062000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0785_029_20200325_084000.flac",
+        "bytes": "7453343",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0387_008_20200325_084000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0786_029_20200325_182000.flac",
+        "bytes": "7567661",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0330_004_20200325_182000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0789_029_20200325_183500.flac",
+        "bytes": "7663593",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0704_025_20200325_183500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0794_029_20201201_095000.flac",
+        "bytes": "8692766",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0827_031_20201201_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0801_030_20200306_094000.flac",
+        "bytes": "8081129",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0814_031_20200306_094000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0802_030_20200306_094500.flac",
+        "bytes": "8178803",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0815_031_20200306_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0807_030_20201201_091500.flac",
+        "bytes": "8945902",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0885_034_20201201_091500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0808_030_20201204_082000.flac",
+        "bytes": "7890386",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0797_029_20201204_082000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0834_032_20200307_085500.flac",
+        "bytes": "7980723",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0363_007_20200307_085500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0835_032_20200307_090000.flac",
+        "bytes": "7947585",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0364_007_20200307_090000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0836_032_20200307_090500.flac",
+        "bytes": "7890797",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0365_007_20200307_090500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0837_032_20200307_091000.flac",
+        "bytes": "7902176",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0366_007_20200307_091000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0845_032_20200502_085000.flac",
+        "bytes": "8862805",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0535_017_20200502_085000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0849_032_20201207_075000.flac",
+        "bytes": "7644793",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0953_037_20201207_075000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0852_033_20200310_172000.flac",
+        "bytes": "10001569",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0453_012_20200310_172000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0853_033_20200310_172500.flac",
+        "bytes": "8396722",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0285_002_20200310_172500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0854_033_20200310_173000.flac",
+        "bytes": "8310267",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0286_002_20200310_173000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0868_033_20201201_161000.flac",
+        "bytes": "7839893",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0828_031_20201201_161000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0876_034_20200310_182500.flac",
+        "bytes": "8082787",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0354_006_20200310_182500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0877_034_20200310_183000.flac",
+        "bytes": "8192859",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0337_005_20200310_183000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0882_034_20200316_180000.flac",
+        "bytes": "8148524",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0856_033_20200316_180000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0883_034_20200316_181000.flac",
+        "bytes": "8368528",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0858_033_20200316_181000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0898_035_20200319_083500.flac",
+        "bytes": "7736112",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0531_017_20200319_083500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0901_035_20200319_171500.flac",
+        "bytes": "7911846",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0698_025_20200319_171500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0902_035_20200319_172000.flac",
+        "bytes": "7930380",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0699_025_20200319_172000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0903_035_20200319_173000.flac",
+        "bytes": "8022335",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0700_025_20200319_173000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0944_037_20200324_174500.flac",
+        "bytes": "9975409",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0965_038_20200324_174500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0954_037_20201211_181500.flac",
+        "bytes": "7500035",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0937_036_20201211_181500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0955_037_20201212_090500.flac",
+        "bytes": "7658748",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0291_002_20201212_090500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0956_037_20201212_091000.flac",
+        "bytes": "7697994",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0358_006_20201212_091000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0958_038_20200310_174000.flac",
+        "bytes": "8291753",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0401_009_20200310_174000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0959_038_20200310_174500.flac",
+        "bytes": "8135737",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0402_009_20200310_174500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0960_038_20200310_175000.flac",
+        "bytes": "9151856",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0403_009_20200310_175000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0961_038_20200310_175500.flac",
+        "bytes": "8125625",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0404_009_20200310_175500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0976_039_20200309_094500.flac",
+        "bytes": "8565923",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0939_037_20200309_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0977_039_20200309_095000.flac",
+        "bytes": "8616488",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0940_037_20200309_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0979_039_20200324_094000.flac",
+        "bytes": "7616733",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0921_036_20200324_094000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0980_039_20200324_094500.flac",
+        "bytes": "7641485",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0922_036_20200324_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0981_039_20200324_095000.flac",
+        "bytes": "7648784",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0923_036_20200324_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0983_039_20200324_163000.flac",
+        "bytes": "7875015",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0446_011_20200324_163000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0986_039_20200328_161500.flac",
+        "bytes": "7375832",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0929_036_20200328_161500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0994_040_20200310_182000.flac",
+        "bytes": "8027043",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0353_006_20200310_182000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_0995_040_20200310_182500.flac",
+        "bytes": "8082775",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0354_006_20200310_182500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1010_041_20200311_085500.flac",
+        "bytes": "8000288",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0323_004_20200311_085500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1017_042_20200311_091500.flac",
+        "bytes": "7987976",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0304_003_20200311_091500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1018_042_20200311_092000.flac",
+        "bytes": "8044848",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0305_003_20200311_092000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1021_042_20200312_093500.flac",
+        "bytes": "8059692",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0615_020_20200312_093500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1022_042_20200312_094000.flac",
+        "bytes": "7945719",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0616_020_20200312_094000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1029_042_20201130_095000.flac",
+        "bytes": "8570550",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0711_025_20201130_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1039_043_20200311_094500.flac",
+        "bytes": "8185766",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1061_044_20200311_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1040_043_20200311_095500.flac",
+        "bytes": "8259832",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1063_044_20200311_095500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1048_043_20200504_081500.flac",
+        "bytes": "7897605",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1026_042_20200504_081500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1049_043_20200504_082000.flac",
+        "bytes": "7804685",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1027_042_20200504_082000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1050_043_20200504_082500.flac",
+        "bytes": "7850464",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1028_042_20200504_082500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1055_043_20201130_094000.flac",
+        "bytes": "8317480",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0709_025_20201130_094000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1056_043_20201130_094500.flac",
+        "bytes": "8294130",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0710_025_20201130_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1057_043_20201130_095000.flac",
+        "bytes": "8570481",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0711_025_20201130_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1068_044_20200319_161500.flac",
+        "bytes": "8001698",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0532_017_20200319_161500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1069_044_20200319_162000.flac",
+        "bytes": "8005672",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0533_017_20200319_162000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1080_044_20201130_161500.flac",
+        "bytes": "9022664",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0653_022_20201130_161500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1081_044_20201130_162000.flac",
+        "bytes": "8705450",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0654_022_20201130_162000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1094_045_20200311_094500.flac",
+        "bytes": "8185705",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1061_044_20200311_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1103_045_20201130_094000.flac",
+        "bytes": "8317588",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0709_025_20201130_094000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1104_045_20201130_094500.flac",
+        "bytes": "8294021",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0710_025_20201130_094500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1105_045_20201130_095000.flac",
+        "bytes": "8570470",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0711_025_20201130_095000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1106_045_20201130_095500.flac",
+        "bytes": "8383748",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0712_025_20201130_095500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1107_045_20201130_162000.flac",
+        "bytes": "8705438",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0654_022_20201130_162000.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1108_045_20201130_162500.flac",
+        "bytes": "8522642",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_0655_022_20201130_162500.flac (same audio, other site number)"
+      },
+      {
+        "file": "WGH_1110_045_20201130_163500.flac",
+        "bytes": "8707111",
+        "frames": "",
+        "status": "rejected: duplicate of WGH_1058_043_20201130_163500.flac (same audio, other site number)"
+      }
+    ]
+  },
+  "counts": {
+    "windows": 258450,
+    "supervised": 29229,
+    "ssl": 156586,
+    "wgh_recordings": 990,
+    "by_split": {
+      "train": {
+        "wgh": 157218,
+        "esc": 3468
+      },
+      "val": {
+        "wgh": 33034,
+        "esc": 1168
+      },
+      "test": {
+        "wgh": 62408,
+        "esc": 1154
+      }
+    },
+    "train_positives": {
+      "gyhcaf1": 6378,
+      "rewbul": 4052,
+      "mawthr1": 1591,
+      "insbab1": 1126,
+      "asfblu1": 1049,
+      "crbsun2": 904,
+      "whcbar1": 808,
+      "grtdro1": 686,
+      "sohmyn1": 618,
+      "putbab1": 614,
+      "kerlau2": 607,
+      "blrwar1": 559,
+      "yebbul3": 478,
+      "plaflo1": 461,
+      "grnwar1": 435,
+      "asbfly": 424,
+      "grewar3": 382,
+      "crfbar1": 371,
+      "orhthr1": 336,
+      "indwhe1": 332,
+      "maghor2": 322,
+      "brbfly2": 311,
+      "sqtbul1": 305,
+      "moipig1": 285,
+      "emedov2": 281,
+      "brcful1": 255,
+      "scamin3": 242,
+      "comtai1": 217,
+      "wbbfly1": 213,
+      "vehpar1": 213,
+      "crseag1": 206,
+      "grehor1": 203,
+      "whbsho3": 187,
+      "whbtre1": 154,
+      "junbab2": 132,
+      "revbul": 131,
+      "blnmon1": 126,
+      "grecou1": 124,
+      "whbwat1": 120,
+      "inbrob1": 118,
+      "gybpri1": 96,
+      "insowl1": 94,
+      "grefla1": 90,
+      "compea": 89,
+      "whbwoo2": 86,
+      "ashdro1": 84,
+      "dafbab1": 84,
+      "vefnut1": 83,
+      "spepic1": 76,
+      "plhpar1": 71,
+      "chbeat1": 71,
+      "spodov": 68,
+      "rutfly6": 65,
+      "wynlau1": 63,
+      "junmyn1": 62,
+      "smamin1": 59,
+      "malpar1": 47,
+      "pabflo1": 45,
+      "brfowl1": 44,
+      "brodro1": 43,
+      "hoopoe": 43,
+      "maltro1": 42,
+      "aspfly1": 38
+    }
+  },
+  "curves": {
+    "ssl": [
+      2.8293061930369707,
+      1.95878713388069,
+      1.794530736367687,
+      1.7160887310123132,
+      1.667851718325241,
+      1.6343753027175767,
+      1.602716038332266,
+      1.578570620199434,
+      1.555909484819649,
+      1.5354150240522584,
+      1.519188432327283,
+      1.5019302553211162,
+      1.4946927903524412,
+      1.487244267966233,
+      1.4827936866314582
+    ],
+    "supervised": [
+      0.7013649465475541,
+      0.34672111500558894,
+      0.23809404033500556,
+      0.19840272903182102,
+      0.17667656030717374,
+      0.1575340694670594,
+      0.1445349999195103,
+      0.13819261698873803,
+      0.13019993683266326,
+      0.12418277717833956,
+      0.1192733758336592,
+      0.11328328124300362,
+      0.10851913114692446,
+      0.10752288232594077,
+      0.10301892579773107,
+      0.09902307670970151,
+      0.09689227149996694,
+      0.09352848600742598,
+      0.0913143934250919,
+      0.08757853997651667,
+      0.08525273241265371,
+      0.08357683108818584,
+      0.08274877567543734,
+      0.0807125815820746,
+      0.08024897566268538,
+      0.07807384060459886,
+      0.07721463545310966,
+      0.07805757948469907,
+      0.0764946222435439,
+      0.07726651504961164
+    ]
+  },
+  "thresholds": {
+    "class": [
+      0.5499999999999999,
+      0.7999999999999999,
+      0.7999999999999999,
+      0.85,
+      0.05,
+      0.44999999999999996,
+      0.85,
+      0.15,
+      0.05,
+      0.5,
+      0.85,
+      0.5,
+      0.05,
+      0.05,
+      0.5499999999999999,
+      0.5,
+      0.05,
+      0.5,
+      0.05,
+      0.05,
+      0.5499999999999999,
+      0.2,
+      0.05,
+      0.05,
+      0.05,
+      0.5,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.1,
+      0.7999999999999999,
+      0.35,
+      0.5,
+      0.5,
+      0.5,
+      0.05,
+      0.05,
+      0.5,
+      0.44999999999999996,
+      0.5,
+      0.5,
+      0.05,
+      0.5,
+      0.05,
+      0.5,
+      0.05,
+      0.5,
+      0.49999999999999994,
+      0.1,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.05,
+      0.5,
+      0.5
+    ],
+    "novelty": 0.20550569891929626,
+    "bio": 0.9,
+    "noise": 0.95,
+    "bio_low": 0.9
+  },
+  "test": {
+    "known_macro_f1": 0.08333787026572878,
+    "per_class": {
+      "gyhcaf1": {
+        "test_pos": 3359,
+        "f1": 0.8256013745704467,
+        "ap": 0.8919953298507015
+      },
+      "rewbul": {
+        "test_pos": 3882,
+        "f1": 0.7718588446841987,
+        "ap": 0.8844584268162513
+      },
+      "mawthr1": {
+        "test_pos": 1196,
+        "f1": 0.16101694915254236,
+        "ap": 0.19519686234015848
+      },
+      "insbab1": {
+        "test_pos": 112,
+        "f1": 0.005128205128205128,
+        "ap": 0.01029797346741464
+      },
+      "asfblu1": {
+        "test_pos": 64,
+        "f1": 0.002524190155658393,
+        "ap": 0.004746397071255357
+      },
+      "crbsun2": {
+        "test_pos": 143,
+        "f1": 0.022222222222222223,
+        "ap": 0.023966224293636085
+      },
+      "whcbar1": {
+        "test_pos": 431,
+        "f1": 0.08020698576972833,
+        "ap": 0.10862097664903725
+      },
+      "grtdro1": {
+        "test_pos": 94,
+        "f1": 0.014799154334038054,
+        "ap": 0.0078195640745347
+      },
+      "sohmyn1": {
+        "test_pos": 295,
+        "f1": 0.034945144250304754,
+        "ap": 0.03294639958130312
+      },
+      "putbab1": {
+        "test_pos": 286,
+        "f1": 0.0,
+        "ap": 0.01498309998834251
+      },
+      "kerlau2": {
+        "test_pos": 273,
+        "f1": 0.6150627615062761,
+        "ap": 0.6497992380301129
+      },
+      "blrwar1": {
+        "test_pos": 44,
+        "f1": 0.0,
+        "ap": 0.0022808533391091676
+      },
+      "yebbul3": {
+        "test_pos": 627,
+        "f1": 0.03198720511795282,
+        "ap": 0.03370678592897297
+      },
+      "plaflo1": {
+        "test_pos": 70,
+        "f1": 0.045706371191135735,
+        "ap": 0.017932160776926265
+      },
+      "grnwar1": {
+        "test_pos": 35,
+        "f1": 0.0,
+        "ap": 0.002195492978024201
+      },
+      "asbfly": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "grewar3": {
+        "test_pos": 797,
+        "f1": 0.07568066451315182,
+        "ap": 0.06254960611958023
+      },
+      "crfbar1": {
+        "test_pos": 229,
+        "f1": 0.0,
+        "ap": 0.010176073762774275
+      },
+      "orhthr1": {
+        "test_pos": 270,
+        "f1": 0.26892792247122954,
+        "ap": 0.17990356413200723
+      },
+      "indwhe1": {
+        "test_pos": 165,
+        "f1": 0.033008252063015754,
+        "ap": 0.017282598802063114
+      },
+      "maghor2": {
+        "test_pos": 194,
+        "f1": 0.14805825242718446,
+        "ap": 0.07928477761742408
+      },
+      "brbfly2": {
+        "test_pos": 74,
+        "f1": 0.0,
+        "ap": 0.006888762198299678
+      },
+      "sqtbul1": {
+        "test_pos": 875,
+        "f1": 0.06529752501316483,
+        "ap": 0.0779488216759911
+      },
+      "moipig1": {
+        "test_pos": 152,
+        "f1": 0.11385701676963812,
+        "ap": 0.11392601659273363
+      },
+      "emedov2": {
+        "test_pos": 12,
+        "f1": 0.0,
+        "ap": 0.0005974490325899108
+      },
+      "brcful1": {
+        "test_pos": 67,
+        "f1": 0.0,
+        "ap": 0.014403360366911836
+      },
+      "scamin3": {
+        "test_pos": 124,
+        "f1": 0.0806083650190114,
+        "ap": 0.04184215359065052
+      },
+      "comtai1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "wbbfly1": {
+        "test_pos": 103,
+        "f1": 0.028380634390651086,
+        "ap": 0.014500719761418547
+      },
+      "vehpar1": {
+        "test_pos": 115,
+        "f1": 0.044546347854569276,
+        "ap": 0.02204422539149505
+      },
+      "crseag1": {
+        "test_pos": 103,
+        "f1": 0.07196401799100449,
+        "ap": 0.2067134123402924
+      },
+      "grehor1": {
+        "test_pos": 119,
+        "f1": 0.024489795918367346,
+        "ap": 0.07467786556991655
+      },
+      "whbsho3": {
+        "test_pos": 21,
+        "f1": 0.06956521739130435,
+        "ap": 0.4212247312679622
+      },
+      "whbtre1": {
+        "test_pos": 73,
+        "f1": 0.0,
+        "ap": 0.002861136221292988
+      },
+      "junbab2": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "revbul": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "blnmon1": {
+        "test_pos": 97,
+        "f1": 0.0,
+        "ap": 0.01036880886436567
+      },
+      "grecou1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "whbwat1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "inbrob1": {
+        "test_pos": 204,
+        "f1": 0.00963855421686747,
+        "ap": 0.01672929706236062
+      },
+      "gybpri1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "insowl1": {
+        "test_pos": 35,
+        "f1": 0.0,
+        "ap": 0.009626547860925663
+      },
+      "grefla1": {
+        "test_pos": 76,
+        "f1": 0.032577903682719546,
+        "ap": 0.01591147505953846
+      },
+      "compea": {
+        "test_pos": 12,
+        "f1": 0.0,
+        "ap": 0.01122792079760518
+      },
+      "whbwoo2": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "ashdro1": {
+        "test_pos": 127,
+        "f1": 0.06646525679758308,
+        "ap": 0.028637765140488866
+      },
+      "dafbab1": {
+        "test_pos": 11,
+        "f1": 0.0,
+        "ap": 0.0012027767025307506
+      },
+      "vefnut1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "spepic1": {
+        "test_pos": 3,
+        "f1": 0.0,
+        "ap": 0.0007231785219221474
+      },
+      "plhpar1": {
+        "test_pos": 5,
+        "f1": 0.0060790273556231,
+        "ap": 0.0033067961750565013
+      },
+      "chbeat1": {
+        "test_pos": 8,
+        "f1": 0.0,
+        "ap": 0.0008083080171279082
+      },
+      "spodov": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "rutfly6": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "wynlau1": {
+        "test_pos": 65,
+        "f1": 0.0,
+        "ap": 0.005558257757291641
+      },
+      "junmyn1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "smamin1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "malpar1": {
+        "test_pos": 10,
+        "f1": 0.0,
+        "ap": 0.0008206564614873048
+      },
+      "pabflo1": {
+        "test_pos": 2,
+        "f1": 0.0,
+        "ap": 0.002571723959679504
+      },
+      "brfowl1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "brodro1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "hoopoe": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "maltro1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      },
+      "aspfly1": {
+        "test_pos": 0,
+        "f1": null,
+        "ap": null
+      }
+    },
+    "unknown_auroc": 0.6320663479435057,
+    "unknown_recall_at_5pct_fpr": 0.09068776628119293,
+    "unknown_flag_rate": 0.0012172854534388314,
+    "unknown_not_forced_into_known": 0.10833840535605599,
+    "noise_rejection": 0.9099201824401368,
+    "known_wrongly_noise": 0.004538015176313049,
+    "decision_rates_by_truth": {
+      "known species": {
+        "known": 0.944204731438774,
+        "potentially unfamiliar": 0.00037196845707484,
+        "noise / false detection": 0.004538015176313049,
+        "ambiguous": 0.05088528492783812,
+        "n": 13442
+      },
+      "held-out species": {
+        "known": 0.891661594643944,
+        "potentially unfamiliar": 0.0012172854534388314,
+        "noise / false detection": 0.010955569080949483,
+        "ambiguous": 0.09616555082166768,
+        "n": 1643
+      },
+      "ESC noise": {
+        "known": 0.02508551881413911,
+        "potentially unfamiliar": 0.0,
+        "noise / false detection": 0.9099201824401368,
+        "ambiguous": 0.06499429874572406,
+        "n": 877
+      },
+      "ESC animals (unseen source)": {
+        "known": 0.13357400722021662,
+        "potentially unfamiliar": 0.0,
+        "noise / false detection": 0.7436823104693141,
+        "ambiguous": 0.12274368231046931,
+        "n": 277
+      }
+    }
+  },
+  "warning": "Site-day split."
+}
