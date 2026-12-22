@@ -18,7 +18,7 @@ Beyond the Canopy helps people decide **what deserves a second look, what eviden
 - **Ecologists and conservation teams** can check whether a sighting fits local records, habitat and weather, and whether a change in survey effort could explain a decline.
 - **Forest officers and survey teams** can use the ranked evidence to choose sites for a return visit and decide which observations need expert confirmation.
 
-[Datasets](#datasets-and-sources) · [CNNs and training](#cnns-and-training) · [Evaluation](#how-well-does-it-work) · [The Ghost Population](#the-ghost-population) · [Field use and future scope](#field-use-and-future-scope)
+[Datasets](#datasets-and-sources) · [Adaption Labs](#how-we-used-adaption-labs) · [CNNs and training](#cnns-and-training) · [Evaluation](#how-well-does-it-work) · [The Ghost Population](#the-ghost-population) · [Field use and future scope](#field-use-and-future-scope)
 
 ## Mission 02 in the dashboard
 
@@ -85,9 +85,17 @@ See [source notes and licences](datasets/SOURCES.md) and [individual photo credi
 - The [audio duplicate check](canopy/data/duplicates.py) found 125 likely duplicate pairs, including 67 across split boundaries. The v3 run kept one copy per pair. Both expanded experiments preserved the [original 57 recording assignments](models/audio_cnn-recordings.csv).
 - Audio splits group recordings by site and day. A site can appear on different days in training and testing. ESC-50 uses folds 1–3 for training, 4 for validation and 5 for testing. The updated loader removed two validation clips with sources also present in the test fold.
 - Camera images are grouped by camera location and iNaturalist photos by observer. Crops stay with the parent frame. MammAlps retains its benchmark split of 83 training, 15 validation and 28 test pairs.
-- The published audio totals cover 990 labelled recordings, 20 unlabelled recordings, 400 ESC-50 test clips and the Jorhat soundtrack. The public queue shows a selection. Separate fictional interface checks contributed no training data, model scores or live observations.
+- The published audio totals cover 990 labelled recordings, 20 unlabelled recordings, 400 ESC-50 test clips and the Jorhat soundtrack. The public queue shows a selection.
 
 </details>
+
+## How we used Adaption Labs
+
+We used [Adaption Labs](https://adaptionlabs.ai/) and its [Invent API](https://docs.adaptionlabs.ai/adaptive-data/invent-a-dataset) from Google Colab to generate **100 fictional wildlife review cases**. Each case paired a structured evidence record with a short sample reviewer note. This let us test what a researcher would see when a camera missed an event, two sensors disagreed or one call appeared in several overlapping windows.
+
+We held back 28 cases for review and tested 72 in a separate offline dashboard. We started with 20 of those cases, five per decision category. **All 72 passed the display checks.** The dashboard preserved the supplied decisions, marked missing evidence as unavailable, kept unrelated events separate and counted repeated windows from one recording only once.
+
+The note checks flagged **four generated notes** that assumed the animal in the photo made the call. That is the same risk illustrated by the Jorhat video. Because each case came with a decision, these tests measured interface behaviour only. We kept the synthetic cases out of CNN training, accuracy measurements and the live investigation queue.
 
 ## CNNs and training
 
